@@ -1,0 +1,27 @@
+version: 2
+updates:
+  # NuGet packages, for all projects in the solution and the tools in .config
+  - package-ecosystem: "nuget"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    ignore:
+      # Packages that ship with the runtime follow the runtime's major. The libraries run on .NET 10,
+      # and an 11.0 package overrides the copy the installed runtime brings and keeps updated.
+      # Moving to 11 is the .NET upgrade, not a weekly bump. Same rule as in IoT Connect.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "System.*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      test:
+        patterns:
+          - "Microsoft.NET.Test.Sdk"
+          - "NUnit*"
+          - "coverlet.*"
+
+  # GitHub Actions used by the workflow
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
